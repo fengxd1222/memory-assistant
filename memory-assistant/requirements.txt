@@ -1,0 +1,2 @@
+# Memory Assistant Plugin Requirements
+# No external dependencies required - uses Python stdlib only
