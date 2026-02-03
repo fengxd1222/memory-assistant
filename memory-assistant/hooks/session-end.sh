@@ -1,30 +1,26 @@
 #!/bin/bash
-# SessionEnd Hook - Prepare for memory indexing
-set -e
+# SessionEnd Hook - Index new memories for search
 
 MEMORY_DIR="$HOME/.claude/memory-system"
-MEMORY_ASSISTANT="$HOME/.claude/plugins/memory-assistant"
+PYTHON_CMD="${PYTHON_CMD:-python3}"
 
-# Memory indexing will be implemented in Task 10
-# This hook provides the structure for:
-# 1. Capturing session context
-# 2. Identifying key decisions and changes
-# 3. Preparing data for indexing
+# Rebuild vector index if there are new memories
+if [ -d "$MEMORY_DIR" ]; then
+    # Check if there are new memories
+    GLOBAL_MEM="$MEMORY_DIR/global/MEMORY.md"
+    PROJECT_MEM=".claude-memory/CONTEXT.md"
 
-# MEMORY_AUTO_EXTRACT: Environment variable to control automatic memory extraction
-# Set to "true" to enable automatic extraction of session context
-# This feature will be implemented in Task 10 with the indexing functionality
-# Example: export MEMORY_AUTO_EXTRACT="true"
-if [ "$MEMORY_AUTO_EXTRACT" = "true" ]; then
-    # Placeholder for auto-extraction logic
-    # Will be implemented with indexing functionality in Task 10
-    :
+    if [ -f "$GLOBAL_MEM" ] || [ -f "$PROJECT_MEM" ]; then
+        # Rebuild index in background
+        $PYTHON_CMD -c "
+import sys
+sys.path.insert(0, '$MEMORY_DIR')
+from core.search import MemorySearch
+searcher = MemorySearch()
+searcher.index_memories()
+print('✅ 记忆索引已更新')
+" 2>/dev/null &
+    fi
 fi
 
-# Future implementation:
-# - Collect session metadata
-# - Identify modified files
-# - Extract key concepts discussed
-# - Trigger indexing pipeline if configured
-
-echo "👋 Session ended. Memory indexing will process this session."
+echo "👋 Session ended."
