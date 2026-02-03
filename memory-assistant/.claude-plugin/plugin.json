@@ -1,0 +1,16 @@
+{
+  "name": "memory-assistant",
+  "version": "1.0.0",
+  "description": "自动识别并保存用户的重要信息到记忆系统",
+  "author": {
+    "name": "Claude Memory System",
+    "email": "noreply@anthropic.com"
+  },
+  "homepage": "https://github.com/anthropics/claude-memory",
+  "keywords": ["memory", "remember", "knowledge", "context"],
+  "skills": ["remember", "recall"],
+  "hooks": {
+    "session-start": true,
+    "session-end": true
+  }
+}
