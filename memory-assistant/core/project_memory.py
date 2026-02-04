@@ -12,7 +12,7 @@ class ProjectMemory:
         self.identifier = ProjectIdentifier()
 
     def save(self, content: str, category: str) -> None:
-        """Save memory to project directory."""
+        """Save memory to project directory with automatic deduplication."""
         cwd = Path.cwd()
         memory_dir = self.identifier.get_project_memory_dir(cwd)
 
@@ -30,6 +30,13 @@ class ProjectMemory:
         target_file = category_map.get(category, "CONTEXT.md")
         file_path = memory_dir / target_file
 
+        # Check for exact duplicates
+        if file_path.exists():
+            existing = file_path.read_text(encoding="utf-8")
+            if self._is_exact_duplicate(content, existing):
+                # Skip saving duplicate
+                return
+
         # Append content with timestamp
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
         new_entry = f"\n\n## {timestamp}\n\n{content}"
@@ -46,6 +53,20 @@ class ProjectMemory:
             raise RuntimeError(
                 f"Failed to write to project memory file {file_path}: {e}"
             ) from e
+
+    def _is_exact_duplicate(self, content: str, existing_content: str) -> bool:
+        """Check if content is an exact duplicate.
+
+        Args:
+            content: New content to check
+            existing_content: Existing file content
+
+        Returns:
+            True if exact duplicate exists
+        """
+        from memory_assistant.core.deduplication import MemoryDeduplicator
+        deduplicator = MemoryDeduplicator()
+        return deduplicator.is_exact_duplicate(content, existing_content)
 
     def get_context(self) -> Optional[str]:
         """Get project context if available."""

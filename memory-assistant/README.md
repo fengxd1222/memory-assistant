@@ -1,157 +1,34 @@
 # Memory Assistant Plugin
 
-> Auto-capture important information during your Claude Code sessions
+> 🧠 智能记忆助手 - 自动保存和搜索对话记忆
 
-## Features
+## ✨ 特性
 
-- **Auto-detect memory triggers**: "请记住", "我强调", "重要"
-- **Smart project vs global**: Automatically saves to correct location
-- **Intelligent search**: Auto-selects vector/keyword/hybrid mode
-- **Cross-platform**: macOS, Linux, Windows
-- **Zero configuration**: Works out of the box
+- ✅ **自动触发** - 检测到"请记住"等关键词自动保存
+- ✅ **智能分类** - 自动判断项目记忆 vs 全局记忆
+- ✅ **向量搜索** - 支持语义搜索，找到相关记忆
+- ✅ **会话记忆** - 启动时自动加载相关记忆
+- ✅ **跨平台** - 支持 macOS、Linux、Windows
+- ✅ **零配置** - 一键安装，自动配置
 
-## Quick Start
+## 🚀 快速开始
 
-### Installation
+### 安装
 
 ```bash
-# Clone to plugins directory
-cd ~/.claude/plugins/
-git clone https://github.com/anthropics/claude-memory memory-assistant
-
-# Run installer
 cd memory-assistant
-python3 install.py
+python3 install_smart.py
 ```
 
-### Configure Hooks
+### 重启 Claude Code
 
-Add to `~/.claude/settings.json`:
+安装完成后重启 Claude Code 以加载新配置。
 
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      "bash ~/.claude/hooks/session-start-memory-assistant.sh"
-    ],
-    "SessionEnd": [
-      "bash ~/.claude/hooks/session-end-memory-assistant.sh"
-    ]
-  }
-}
-```
-
-Windows (PowerShell):
-
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      "powershell -File ~/AppData/Roaming/claude/hooks/session-start-memory-assistant.ps1"
-    ],
-    "SessionEnd": [
-      "powershell -File ~/AppData/Roaming/claude/hooks/session-end-memory-assistant.ps1"
-    ]
-  }
-}
-```
-
-## Usage
-
-### Automatic Memory Saving
-
-Just say:
+### 测试
 
 ```
-请记住：当前项目使用TypeScript开发前端
+"请记住：我喜欢用 Python 开发"
+"请搜索：Python"
 ```
 
-The plugin will:
-1. Detect "项目" → save to project memory
-2. Detect "TypeScript" → save as code pattern
-3. Write to `.claude-memory/PATTERNS.md`
-4. Confirm: "✅ 已保存到项目记忆"
-
-### Searching
-
-```
-请搜索：之前说的前端框架
-```
-
-Auto-detects fuzzy query → uses vector search for semantic matching.
-
-```
-请搜索：TypeScript
-```
-
-Auto-detects exact term → uses keyword search for precise matches.
-
-### Manual Commands
-
-| Command | Description |
-|---------|-------------|
-| `请记住：[内容]` | Save to memory (auto project/global) |
-| `请搜索：[关键词]` | Search memories (smart mode) |
-| `请列出项目记忆` | List all project memories |
-| `请列出全局记忆` | List all global memories |
-
-## How It Works
-
-1. **Trigger Detection**: Hooks inject skill definitions at session start
-2. **Auto-Save**: When trigger pattern detected, saves to appropriate location
-3. **Dual Storage**: Markdown files (readable) + vector index (searchable)
-4. **Smart Search**: Analyzes query to select best search mode
-
-## Architecture
-
-```
-memory-assistant/
-├── .claude-plugin/plugin.json    # Plugin manifest
-├── skills/
-│   ├── remember/SKILL.md         # Remember behavior definition
-│   └── recall/SKILL.md           # Recall behavior definition
-├── core/
-│   ├── platform.py               # Cross-platform utilities
-│   ├── auto_save.py              # Auto-detection logic
-│   ├── project.py                # Project identification
-│   └── project_memory.py         # Project memory operations
-├── hooks/
-│   ├── install.py                # Hook installer
-│   ├── session-start.sh          # macOS/Linux startup
-│   ├── session-start.ps1         # Windows startup
-│   ├── session-end.sh            # macOS/Linux shutdown
-│   └── session-end.ps1           # Windows shutdown
-└── install.py                    # Plugin installer
-```
-
-## Troubleshooting
-
-**Memories not saving:**
-- Check hooks are configured in settings.json
-- Verify `.claude/plugins/memory-assistant/` exists
-- Check SessionStart hook ran (look for "🧠 Memory Assistant Plugin 已启用")
-
-**Search not working:**
-- Run `python3 ~/.claude/memory-system/memory.py index` to rebuild index
-- Check `~/.claude/memory-system/vectors.db` exists
-
-**Windows issues:**
-- Use PowerShell, not cmd.exe
-- Check execution policy: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
-
-## Development
-
-```bash
-# Run tests
-pytest tests/ -v
-
-# Test specific platform
-pytest tests/test_cross_platform.py -v
-
-# Test specific skill
-pytest tests/test_remember_skill.py -v
-```
-
-## License
-
-MIT
+详细文档请查看完整的 README.md

@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+
+# Sensitive data
+.env
+.env.local
+*.key
+*.pem
+*secret*
+*credential*
+
+# Local configuration
+config.local.json
+settings.local.json
+
+# Temporary development docs
+GITHUB_UPLOAD_GUIDE.md
+PRIVACY_CHECK.md
+*_GUIDE.md
+*_PLAN.md
+*_STATUS.md
+*_SUMMARY.md
+*_COMPLETE.md
+
+# Test files (keeping tests/ directory for unit tests)
+test_*.py
+*_test.py
